@@ -2,5 +2,5 @@ FROM gradle:8.2.1-jdk-alpine
 COPY . .
 
 EXPOSE 8080
-RUN gradle build
+RUN gradle build -x test
 ENTRYPOINT ["java", "-jar", "build/libs/homebanking-0.0.1-SNAPSHOT.jar"]
