@@ -35,15 +35,7 @@ public class WebAuthentication extends GlobalAuthenticationConfigurerAdapter {
 
             Client client = clientRepository.findByEmail(email);
             if (client != null) {
-                if (client.getFirstName().endsWith("Admin")) {
-                    return new User(client.getEmail(), client.getPassword(),
-                            AuthorityUtils.createAuthorityList("ADMIN"));
-                } else {
-                    return new User(client.getEmail(), client.getPassword(),
-
-                            AuthorityUtils.createAuthorityList("CLIENT"));
-
-                }
+                return new User(client.getEmail(), client.getPassword(), AuthorityUtils.createAuthorityList(client.getRole()));
             }else {
 
                 throw new UsernameNotFoundException("Unknown user: " + email);
