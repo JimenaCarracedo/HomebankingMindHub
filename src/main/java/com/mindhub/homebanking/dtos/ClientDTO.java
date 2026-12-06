@@ -17,6 +17,7 @@ public class ClientDTO {
     private Set<ClientLoanDTO> loans;
     private Set<AccountDTO> accounts;
     private Set<CardDTO> cards;
+    private String role;
     private String password;
 
     public ClientDTO() {
