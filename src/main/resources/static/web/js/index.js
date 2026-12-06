@@ -19,7 +19,14 @@ Vue.createApp({
                 }
             }
             axios.post('/api/login', `email=${this.email}&password=${this.password}`, config)
-                .then(response => window.location.href = "/web/accounts.html")
+                .then(() => axios.get('/api/clients/current'))
+                .then(response => {
+                    if (response.data.firstName && response.data.firstName.endsWith("Admin")) {
+                        window.location.href = "/web/manager.html";
+                    } else {
+                        window.location.href = "/web/accounts.html";
+                    }
+                })
                 .catch(() => {
                     this.errorMsg = "Sign in failed, check the information"
                     this.errorToats.show();
