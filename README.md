@@ -6,6 +6,7 @@ Aplicación web de banca electrónica desarrollada de extremo a extremo (*Full S
 *(Nota: Al estar alojado en el plan gratuito de Render, la primera carga puede demorar unos 30-50 segundos mientras el servidor se reactiva).*
 
 ### 🔑 Credenciales de Prueba (Demo)
+* Usuario precargado: demo@homebanking.com / password: Demo1234
 * Podés **registrar un usuario nuevo** desde la pantalla de inicio; el sistema creará automáticamente tu cuenta inicial con número VIN único.
 
 ---
