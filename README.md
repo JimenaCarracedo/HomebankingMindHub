@@ -44,6 +44,11 @@ docker run -p 8080:8080 homebanking-app
 ```
 
 ---
+### 🔄 Guía Rápida de Uso (Flujo de Negocio)
+Si creás un usuario nuevo desde cero (que inicia con saldo `$0`), seguí este orden para probar todas las operaciones:
+1. **Solicitar Tarjeta de Débito:** Requisito previo para habilitar la solicitud de tarjeta de crédito.
+2. **Solicitar Tarjeta de Crédito:** Requisito previo para acceder a la línea de préstamos.
+3. **Solicitar un Préstamo (*Loan*):** Acredita saldo inmediato en tu cuenta para poder realizar **transferencias** y pagos entre cuentas.
 
 ### 👩‍💻 Autora
 **Jimena Carracedo** — [LinkedIn](https://www.linkedin.com/in/jimena-carracedo-28372189) | [GitHub](https://github.com/JimenaCarracedo/HomeBankingMindHub/tree/Extra)
