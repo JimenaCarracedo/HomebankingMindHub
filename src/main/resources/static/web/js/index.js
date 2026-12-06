@@ -22,9 +22,9 @@ Vue.createApp({
                 .then(() => axios.get('/api/clients/current'))
                 .then(response => {
                     if (response.data.firstName && response.data.firstName.endsWith("Admin")) {
-                        window.location.href = "/web/manager.html";
+                        window.location.href = "/manager.html";
                     } else {
-                        window.location.href = "/web/accounts.html";
+                        window.location.href = "web/accounts.html";
                     }
                 })
                 .catch(() => {
