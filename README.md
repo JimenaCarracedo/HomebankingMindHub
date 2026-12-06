@@ -46,4 +46,4 @@ docker run -p 8080:8080 homebanking-app
 ---
 
 ### 👩‍💻 Autora
-**Jimena Carracedo** — [LinkedIn](https://www.linkedin.com/in/jimena-carracedo-28372189) | [GitHub](https://github.com/JimenaCarracedo/HomeBankingMindHub/Extra)
+**Jimena Carracedo** — [LinkedIn](https://www.linkedin.com/in/jimena-carracedo-28372189) | [GitHub](https://github.com/JimenaCarracedo/HomeBankingMindHub/tree/Extra)
