@@ -24,7 +24,7 @@ Vue.createApp({
                     if (response.data.firstName && response.data.firstName.endsWith("Admin")) {
                         window.location.href = "manager.html";
                     } else {
-                        window.location.href = "web/accounts.html";
+                        window.location.href = "accounts.html";
                     }
                 })
                 .catch(() => {
