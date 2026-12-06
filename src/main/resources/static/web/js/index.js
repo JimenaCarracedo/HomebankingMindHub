@@ -21,7 +21,7 @@ Vue.createApp({
             axios.post('/api/login', `email=${this.email}&password=${this.password}`, config)
                 .then(() => axios.get('/api/clients/current'))
                 .then(response => {
-                    if (response.data.firstName && response.data.firstName.endsWith("Admin")) {
+                    if (response.data.role === "ADMIN") {
                         window.location.href = "/manager.html";
                     } else {
                         window.location.href = "/web/accounts.html";
