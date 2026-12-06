@@ -35,7 +35,7 @@ public class Client {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.role = role;
+        this.role = "CLIENT";
         this.password = password;
     }
     
