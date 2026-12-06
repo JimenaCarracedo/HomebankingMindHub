@@ -2,7 +2,7 @@
 
 Aplicación web de banca electrónica desarrollada de extremo a extremo (*Full Stack*), con arquitectura RESTful, autenticación segura mediante **Spring Security**, persistencia en **PostgreSQL (Neon)** y despliegue continuo en la nube (**Render**).
 
-🌐 **[Ver Demo en Vivo (Render)](https://onrender.com](https://homebanking-tvr5.onrender.com/)**  
+🌐 **[Ver Demo en Vivo (Render)](https://homebanking-tvr5.onrender.com/)**  
 *(Nota: Al estar alojado en el plan gratuito de Render, la primera carga puede demorar unos 30-50 segundos mientras el servidor se reactiva).*
 
 ### 🔑 Credenciales de Prueba (Demo)
