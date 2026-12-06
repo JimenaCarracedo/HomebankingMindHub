@@ -1,0 +1,49 @@
+# 🏦 Homebanking Full Stack — Java, Spring Boot & PostgreSQL
+
+Aplicación web de banca electrónica desarrollada de extremo a extremo (*Full Stack*), con arquitectura RESTful, autenticación segura mediante **Spring Security**, persistencia en **PostgreSQL (Neon)** y despliegue continuo en la nube (**Render**).
+
+🌐 **[Ver Demo en Vivo (Render)](https://onrender.com](https://homebanking-tvr5.onrender.com/)**  
+*(Nota: Al estar alojado en el plan gratuito de Render, la primera carga puede demorar unos 30-50 segundos mientras el servidor se reactiva).*
+
+### 🔑 Credenciales de Prueba (Demo)
+* **Usuario precargado:** `melba@mindhub.com` | **Contraseña:** `123`
+* También podés **registrar un usuario nuevo** desde la pantalla de inicio; el sistema creará automáticamente tu cuenta inicial con número VIN único.
+
+---
+
+### ✨ Funcionalidades Principales
+
+* **Autenticación y Seguridad (`Spring Security`):** Registro de nuevos clientes, inicio/cierre de sesión basado en sesiones HTTP y control de permisos por rol (`CLIENT` / `ADMIN`).
+* **Gestión de Cuentas y Movimientos:** Visualización de saldos en tiempo real, apertura de nuevas cuentas corrientes/caja de ahorro y detalle histórico de transacciones (`DEBIT` / `CREDIT`).
+* **Transferencias entre Cuentas:** Validación de fondos disponibles, verificación de cuenta destino y actualización atómica de saldos mediante `@Transactional`.
+* **Tarjetas Débito y Crédito Interactivas:** Solicitud y visualización dinámica con animación 3D giratoria, validación de límite máximo por tipo/color (`SILVER`, `GOLD`, `TITANIUM`) y vencimientos.
+* **Solicitud de Préstamos:** Simulación y otorgamiento de préstamos (`Hipotecario`, `Personal`, `Automotriz`) con cálculo automático de cuotas e intereses y acreditación inmediata.
+
+---
+
+### 🛠️ Stack Tecnológico
+
+* **Backend:** Java, Spring Boot, Spring Data JPA, Spring Security
+* **Base de Datos:** PostgreSQL (Neon Serverless) / H2 (entorno de pruebas)
+* **Frontend:** HTML5, CSS3, JavaScript (ES6+), Vue.js, Axios, Bootstrap
+* **Infraestructura & DevOps:** Docker, Gradle, Git / GitHub, Render
+
+---
+
+### 🚀 Ejecución Local con Docker
+
+```bash
+# Clonar el repositorio
+git clone https://github.com
+
+# Construir la imagen Docker
+docker build -t homebanking-app .
+
+# Ejecutar el contenedor
+docker run -p 8080:8080 homebanking-app
+```
+
+---
+
+### 👩‍💻 Autora
+**Jimena Carracedo** — [LinkedIn](https://linkedin.com) | [GitHub](https://github.com)
