@@ -19,7 +19,7 @@ public class Client {
     private String firstName;
     private String lastName;
     private String email;
-
+    private String role = "CLIENT";
     private String password;
     @OneToMany(mappedBy = "client", fetch = FetchType.EAGER)
     private Set<Account> accounts = new HashSet<>();
@@ -31,13 +31,14 @@ public class Client {
     public Client() {
     }
 
-    public Client(String firstName, String lastName, String email, String password) {
+    public Client(String firstName, String lastName, String email, String role, String password) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
+        this.role = role;
         this.password = password;
     }
-
+    
     public long getId() {
         return id;
     }
@@ -77,7 +78,12 @@ public class Client {
     public void setAccounts(Set<Account> accounts) {
         this.accounts = accounts;
     }
-
+    public String getRole(){
+        return role;
+    }
+    public void setRole(String role){
+        this.role = role;
+    }
     public String getPassword() {
         return password;
     }
@@ -114,4 +120,5 @@ public class Client {
         card.setClient(this);
         cards.add(card);
     }
+    
 }
