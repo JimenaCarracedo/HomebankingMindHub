@@ -13,36 +13,34 @@ Vue.createApp({
         this.loadData();
     },
     methods: {
-        // load and display JSON sent by server for /clients
         loadData() {
-            axios.get("/rest/clients")
+            axios.get("/api/admin")
                 .then((response) => {
-                    // handle success
                     this.outPut = response.data;
-                    this.clients = response.data._embedded.clients;
+                    this.clients = response.data;
                 })
                 .catch((error) => {
                     alert("Error loading clients: " + error)
                 })
         },
-        // handler for when user clicks add client
         addClient() {
             if (this.email.length > 1 && this.firstName.length > 1 && this.lastName.length > 1 && this.password.length > 1) {
                 this.postClient(this.email, this.firstName, this.lastName, this.password);
             }
         },
-        // code to post a new client using AJAX
-        // on success, reload and display the updated data from the server
         postClient(email, firstName, lastName, password) {
-            axios.post("/api/admin/clients", { "email": email, "firstName": firstName, "lastName": lastName, "password": password })
-                .then((response) => {
-                    // handle success
+            axios.post("/api/admin/clients", {
+                "email": email,
+                "firstName": firstName,
+                "lastName": lastName,
+                "password": password
+            })
+                .then(() => {
                     this.loadData();
                     this.clearData();
                 })
                 .catch((error) => {
-                    // handle error
-                    alert("Error to create client: " + error)
+                    alert("Error creating client: " + error)
                 })
         },
         clearData() {
@@ -50,6 +48,10 @@ Vue.createApp({
             this.lastName = "";
             this.email = "";
             this.password = "";
+        },
+        formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount || 0);
         }
     }
 }).mount("#app");
+
