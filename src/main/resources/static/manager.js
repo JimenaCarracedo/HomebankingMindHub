@@ -4,6 +4,7 @@ Vue.createApp({
             email: "",
             firstName: "",
             lastName: "",
+            password: "",
             outPut: "",
             clients: []
         }
@@ -32,8 +33,8 @@ Vue.createApp({
         },
         // code to post a new client using AJAX
         // on success, reload and display the updated data from the server
-        postClient(email, firstName, lastName) {
-            axios.post("/rest/clients", { "email": email, "firstName": firstName, "lastName": lastName })
+        postClient(email, firstName, lastName, password) {
+            axios.post("/rest/clients", { "email": email, "firstName": firstName, "lastName": lastName, "password": password})
                 .then((response) => {
                     // handle success
                     this.loadData();
@@ -48,6 +49,7 @@ Vue.createApp({
             this.firstName = "";
             this.lastName = "";
             this.email = "";
+            this.password;
         }
     }
 }).mount("#app");
