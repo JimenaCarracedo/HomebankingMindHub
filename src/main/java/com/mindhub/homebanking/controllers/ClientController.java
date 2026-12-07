@@ -97,6 +97,7 @@ public class ClientController {
     }
 
 }
+}
     @PostMapping("/api/admin/clients")
 public ResponseEntity<Object> createClientByAdmin(@RequestBody Client client) {
     if (client.getFirstName() == null || client.getLastName() == null ||
