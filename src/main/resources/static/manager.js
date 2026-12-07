@@ -28,7 +28,7 @@ Vue.createApp({
         // handler for when user clicks add client
         addClient() {
             if (this.email.length > 1 && this.firstName.length > 1 && this.lastName.length > 1) {
-                this.postClient(this.email, this.firstName, this.lastName);
+                this.postClient(this.email, this.firstName, this.lastName, this.password);
             }
         },
         // code to post a new client using AJAX
@@ -49,7 +49,7 @@ Vue.createApp({
             this.firstName = "";
             this.lastName = "";
             this.email = "";
-            this.password;
+            this.password = "";
         }
     }
 }).mount("#app");
