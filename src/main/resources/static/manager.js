@@ -27,14 +27,14 @@ Vue.createApp({
         },
         // handler for when user clicks add client
         addClient() {
-            if (this.email.length > 1 && this.firstName.length > 1 && this.lastName.length > 1) {
+            if (this.email.length > 1 && this.firstName.length > 1 && this.lastName.length > 1 && this.password.length > 1) {
                 this.postClient(this.email, this.firstName, this.lastName, this.password);
             }
         },
         // code to post a new client using AJAX
         // on success, reload and display the updated data from the server
         postClient(email, firstName, lastName, password) {
-            axios.post("/rest/clients", { "email": email, "firstName": firstName, "lastName": lastName, "password": password})
+            axios.post("/api/admin/clients", { "email": email, "firstName": firstName, "lastName": lastName, "password": password })
                 .then((response) => {
                     // handle success
                     this.loadData();
