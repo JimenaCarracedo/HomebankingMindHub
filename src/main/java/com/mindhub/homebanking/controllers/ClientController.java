@@ -97,3 +97,22 @@ public class ClientController {
     }
 
 }
+    @PostMapping("/api/admin/clients")
+public ResponseEntity<Object> createClientByAdmin(@RequestBody Client client) {
+    if (client.getFirstName() == null || client.getLastName() == null ||
+        client.getEmail() == null || client.getPassword() == null) {
+        return new ResponseEntity<>("Missing data", HttpStatus.FORBIDDEN);
+    }
+    if (clientRepository.findByEmail(client.getEmail()) != null) {
+        return new ResponseEntity<>("Email already in use", HttpStatus.FORBIDDEN);
+    }
+
+    Client newClient = new Client(
+        client.getFirstName(),
+        client.getLastName(),
+        client.getEmail(),
+        passwordEncoder.encode(client.getPassword())
+    );
+    clientRepository.save(newClient);
+
+    return new ResponseEntity<>(HttpStatus.CREATED);
